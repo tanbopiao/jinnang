@@ -1,0 +1,33 @@
+# Revival status
+
+> Jinnang 锦囊 — community revival of FileSaver.js, an HTML5 saveAs() FileSaver implementation
+
+## About
+
+- Upstream project: https://github.com/eligrey/FileSaver.js
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: NOASSERTION (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- dist/
+- docs/
+- src/
+
+## Key files
+- .gitignore
+- ACKNOWLEDGMENTS.md
+- CHANGELOG.md
+- LICENSE.md
+- NOTICE
+- README.md
+- bower.json
+- llms.txt
+- package-lock.json
+- package.json
