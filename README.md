@@ -31,10 +31,10 @@ The upstream project has been effectively dormant: the last commit to `main` was
 
 ## Usage
 
-**npm package**: publication of `jinnang` to the npm registry is in progress — this section will be updated the moment it is live. Until then, install from GitHub:
+**npm package**: `jinnang` is live on the npm registry:
 
 ```bash
-npm install github:tanbopiao/jinnang#v2.0.5
+npm install jinnang
 ```
 
 ```javascript
