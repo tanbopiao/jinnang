@@ -1,6 +1,6 @@
 {
   "name": "jinnang",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "Jinnang (锦囊) — community revival of FileSaver.js, an HTML5 saveAs() FileSaver implementation",
   "main": "dist/FileSaver.min.js",
   "module": "src/FileSaver.js",
