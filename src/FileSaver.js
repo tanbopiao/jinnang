@@ -71,10 +71,16 @@ function click (node) {
 // https://www.whatismybrowser.com/guides/the-latest-user-agent/macos
 var isMacOSWebView = _global.navigator && /Macintosh/.test(navigator.userAgent) && /AppleWebKit/.test(navigator.userAgent) && !/Safari/.test(navigator.userAgent)
 
+// #661: SamsungInternet blocks "automatic downloads" (not user-initiated) by default
+var isSamsungBrowser = _global.navigator && /SamsungBrowser/.test(navigator.userAgent)
+
 var saveAs = _global.saveAs || (
   // probably in some web worker
   (typeof window !== 'object' || window !== _global)
-    ? function saveAs () { /* noop */ }
+    ? function saveAs () {
+      // #779 / #832: fail loudly instead of silently in workers
+      console.error('WARNING: FileSaver.saveAs() will not work if called in a web worker. Call it from the main thread instead.')
+    }
 
   // Use download attribute first if possible (#193 Lumia mobile) unless this is a macOS WebView
   : ('download' in HTMLAnchorElement.prototype && !isMacOSWebView)
@@ -102,9 +108,16 @@ var saveAs = _global.saveAs || (
       }
     } else {
       // Support blobs
-      a.href = URL.createObjectURL(blob)
+      // #751 / #600: honour autoBom for the object-URL path too
+      a.href = URL.createObjectURL(bom(blob, opts))
       setTimeout(function () { URL.revokeObjectURL(a.href) }, 4E4) // 40s
-      setTimeout(function () { click(a) }, 0)
+      if (isSamsungBrowser) {
+        // #661: SamsungBrowser blocks downloads not initiated by user
+        // interaction ("Block automatic downloads", #660) — click synchronously
+        click(a)
+      } else {
+        setTimeout(function () { click(a) }, 0)
+      }
     }
   }
 
@@ -170,3 +183,6 @@ _global.saveAs = saveAs.saveAs = saveAs
 if (typeof module !== 'undefined') {
   module.exports = saveAs;
 }
+
+// #602: named ESM export for bundlers (package.json "module" points here)
+export { saveAs }

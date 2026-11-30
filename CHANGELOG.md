@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.5] - 2026-11-30
+
+First Jinnang revival release (fork basis: upstream `cea522b`, 2022-07-27).
+
+- Web-worker `saveAs()` now logs a visible error instead of failing silently ([#779], [#832])
+- SamsungInternet: click synchronously so "Block automatic downloads" doesn't swallow the download ([#661], fixes #660)
+- `autoBom` is now honoured on the object-URL path ([#751], [#600])
+- Named ESM export `saveAs` + `"module"` entry for bundlers ([#602])
+- SSR-safe user-agent checks ([#654], simplified)
+- Full triage of all 31 open upstream PRs: [TRIAGE.md](TRIAGE.md)
+
 ## [2.0.2] - 2019-05-14
 
 - Catching an exception on Send (HEAD) ([#534])

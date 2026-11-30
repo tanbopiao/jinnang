@@ -24,18 +24,22 @@ The upstream project has been effectively dormant: the last commit to `main` was
 ## Revival status
 
 - **Fork basis**: upstream `main` at `cea522b` (2022-07-27), preserving full history and the original license.
-- **Triage**: all 31 open pull requests were reviewed and triaged; browser-compatibility fixes land first (Samsung Browser, iOS Chrome WebKit detection, SSR safety), then the web-worker error-visibility cluster.
+- **Triage**: all 31 open pull requests have explicit dispositions in [TRIAGE.md](TRIAGE.md) — 5 adopted (10 PRs), 3 verified resolved upstream, 8 superseded dev-dependency bumps, 5 planned, 4 under review, 2 closed as accidental.
+- **v2.0.5 code changes** (2026-11-30): web-worker `saveAs()` now fails loudly instead of silently (#779/#832); SamsungInternet downloads work with "Block automatic downloads" (#661); `autoBom` is honoured on the object-URL path (#751/#600); named ESM export for bundlers (#602); SSR-safe UA checks (#654, simplified). Smoke tests: `npm test`.
 - **Upstream invitation**: every PR and issue author is invited to bring their original PR/issue number here — see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for the full honor roll.
 - The original README is preserved at [docs/README-upstream.md](docs/README-upstream.md).
 
 ## Usage
 
+**npm package**: publication of `jinnang` to the npm registry is in progress — this section will be updated the moment it is live. Until then, install from GitHub:
+
 ```bash
-npm install jinnang  # or: filesaver revival build
+npm install github:tanbopiao/jinnang#v2.0.5
 ```
 
 ```javascript
-import { saveAs } from 'jinnang';
+import { saveAs } from 'jinnang';   // ESM (bundler)
+// or: const { saveAs } = require('jinnang');  // CommonJS
 
 saveAs(new Blob(["hello, world"], { type: "text/plain;charset=utf-8" }), "hello.txt");
 ```

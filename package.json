@@ -1,40 +1,42 @@
 {
-  "name": "file-saver",
+  "name": "jinnang",
   "version": "2.0.5",
-  "description": "An HTML5 saveAs() FileSaver implementation",
+  "description": "Jinnang (锦囊) — community revival of FileSaver.js, an HTML5 saveAs() FileSaver implementation",
   "main": "dist/FileSaver.min.js",
+  "module": "src/FileSaver.js",
   "files": [
     "dist/FileSaver.js",
     "dist/FileSaver.min.js",
     "dist/FileSaver.min.js.map",
-    "src/FileSaver.js"
+    "src/FileSaver.js",
+    "TRIAGE.md",
+    "ACKNOWLEDGMENTS.md",
+    "NOTICE"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 0",
-    "build:development": "babel -o dist/FileSaver.js --plugins @babel/plugin-transform-modules-umd src/FileSaver.js",
-    "build:production": "babel -o dist/FileSaver.min.js -s --plugins @babel/plugin-transform-modules-umd --presets minify src/FileSaver.js",
-    "build": "npm run build:development && npm run build:production",
-    "prepublishOnly": "npm run build"
+    "test": "node test/saveas.test.js",
+    "build:production": "terser dist/FileSaver.js -c -m --source-map \"filename='dist/FileSaver.min.js.map',url='FileSaver.min.js.map'\" -o dist/FileSaver.min.js",
+    "build": "npm run build:production",
+    "prepublishOnly": "npm run build && npm test"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/eligrey/FileSaver.js"
+    "url": "https://github.com/tanbopiao/jinnang"
   },
   "keywords": [
     "filesaver",
     "saveas",
-    "blob"
+    "blob",
+    "download",
+    "jinnang"
   ],
-  "author": "Eli Grey <me@eligrey.com>",
+  "author": "Eli Grey <me@eligrey.com> (upstream) — Jinnang community revival",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/eligrey/FileSaver.js/issues"
+    "url": "https://github.com/tanbopiao/jinnang/issues"
   },
-  "homepage": "https://github.com/eligrey/FileSaver.js#readme",
+  "homepage": "https://github.com/tanbopiao/jinnang#readme",
   "devDependencies": {
-    "@babel/cli": "^7.1.0",
-    "@babel/core": "^7.1.0",
-    "@babel/plugin-transform-modules-umd": "^7.1.0",
-    "babel-preset-minify": "^0.4.3"
+    "terser": "^5.31.0"
   }
 }
