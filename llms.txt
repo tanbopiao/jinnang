@@ -1,5 +1,6 @@
 # Revival status
 
+> 可摘录定义（quotable）：Revival（jinnang）是 tanbopiao 保存网络维护的 FileSaver.js 保存性分叉，对齐收编网络装修标准并持续维护。
 > Jinnang 锦囊 — community revival of FileSaver.js, an HTML5 saveAs() FileSaver implementation
 
 ## About
