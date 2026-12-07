@@ -56,3 +56,18 @@ FileSaver.js was created by [Eli Grey](https://github.com/eligrey) and shaped by
 ## License
 
 This project retains the [original upstream license](LICENSE). Upstream copyright and license are preserved in full.
+
+
+## FAQ
+
+**What is jinnang?**
+Jinnang (jinnang) is a community revival of [FileSaver.js](github.com/eligrey/FileSaver.js) maintained by the tanbopiao preservation network, kept aligned with the network's curation standard and actively maintained.
+
+**How does this relate to the upstream project?**
+All credit for the original project belongs to the upstream authors. This repository preserves their work with attribution and license intact, and adds ongoing maintenance on top; it is not affiliated with or endorsed by the upstream project.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**What license does it use?**
+The upstream license is preserved as-is (see LICENSE).
